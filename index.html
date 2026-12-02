@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Where seed and Series A money went in physical AI, 2025–2026: 392 rounds across 12 categories, with gaps, opportunities and a narrated explainer.">
+<meta name="description" content="Where seed and Series A money went in physical AI, 2025–2026: 391 rounds across 12 categories, with gaps, opportunities and a narrated explainer.">
 <meta property="og:title" content="Physical AI: Where the Early Money Went">
-<meta property="og:description" content="392 seed and Series A rounds in robotics, autonomy, defense and space, 2025–2026.">
+<meta property="og:description" content="391 seed and Series A rounds in robotics, autonomy, defense and space, 2025–2026.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bouncypitch.github.io/physical-ai-landscape/">
 <meta property="og:image" content="https://bouncypitch.github.io/physical-ai-landscape/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Physical AI: where the early money went. 392 seed and Series A rounds, $15.9B, 2025–26. Humanoids 10× oversubscribed versus their 2030 market.">
+<meta property="og:image:alt" content="Physical AI: where the early money went. 391 seed and Series A rounds, $15.9B, 2025–26. Humanoids 9× oversubscribed versus their 2030 market.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Physical AI: Where the Early Money Went">
-<meta name="twitter:description" content="392 seed and Series A rounds in robotics, autonomy, defense and space, 2025–2026.">
+<meta name="twitter:description" content="391 seed and Series A rounds in robotics, autonomy, defense and space, 2025–2026.">
 <meta name="twitter:image" content="https://bouncypitch.github.io/physical-ai-landscape/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071E3'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EPA%3C/text%3E%3C/svg%3E">
 <title>Physical AI: Where the Early Money Went</title>
@@ -147,6 +147,11 @@ td.amt { text-align: right; white-space: nowrap; }
 .play-card p { margin: 0; color: var(--ink2); font-size: 14px; }
 table.plain { min-width: 640px; }
 .note-src { font-size: 12px; color: var(--ink3); margin: 16px 0 0; max-width: 900px; }
+.row-label { font-size: 12px; font-weight: 600; color: var(--ink3); margin-right: 4px; }
+.tchip { padding: 4px 11px; font-size: 12px; }
+.tchip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+.dtags { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; }
+.dtag { font-size: 12px; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; }
 .tip { position: fixed; z-index: 35; max-width: 320px; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.35; font-weight: 500; padding: 8px 12px; border-radius: 10px; pointer-events: none; box-shadow: var(--shadow); }
 .tip b { display: block; font-weight: 700; margin-bottom: 2px; }
 .tip-edge { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--bg) 30%, transparent); }
@@ -211,10 +216,14 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     <input type="search" id="q" placeholder="Search companies or investors" aria-label="Search companies or investors">
   </div>
   <div class="row" id="catChips" role="group" aria-label="Category"></div>
+  <div class="row" id="techChips" role="group" aria-label="Technology"></div>
 </div></div>
 
 <main><div class="wrap">
   <section id="view-map">
+    <div class="sec-h"><h2>Technology themes</h2><p>Seed + Series A, 2025–26. A company can sit in several themes. Tap a theme to filter the map.</p></div>
+    <div class="tbl-wrap" style="margin-bottom:28px"><table class="plain"><thead><tr><th>Theme</th><th style="text-align:right">Companies</th><th style="text-align:right">Early $</th><th>Biggest raisers</th></tr></thead><tbody id="techTable"></tbody></table></div>
+
     <div class="sec-h"><h2>Where the dollars went</h2><p>Disclosed seed + Series A dollars. Tap a bar to filter.</p></div>
     <div class="chart" id="chart"></div>
     <div class="sec-h"><h2>Who raised</h2><p>Outlined = top-tier lead or standout founders. Tap a company for details.</p></div>
@@ -262,9 +271,9 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     <div class="tbl-wrap"><table class="plain">
       <thead><tr><th>Seed &amp; Series A, 2025–26</th><th>United States</th><th>China</th></tr></thead>
       <tbody>
-        <tr><td>Rounds in our data</td><td class="num">135</td><td class="num">99</td></tr>
-        <tr><td>Disclosed dollars</td><td class="num">$6.8B</td><td class="num">$3.7B (only half disclosed)</td></tr>
-        <tr><td>Share of rounds that are humanoids</td><td class="num">10%</td><td class="num">62%</td></tr>
+        <tr><td>Rounds in our data</td><td class="num">135</td><td class="num">98</td></tr>
+        <tr><td>Disclosed dollars</td><td class="num">$6.8B</td><td class="num">$3.6B (only half disclosed)</td></tr>
+        <tr><td>Share of rounds that are humanoids</td><td class="num">10%</td><td class="num">61%</td></tr>
         <tr><td>Typical disclosed round</td><td class="num">$18M</td><td class="num">$69M</td></tr>
         <tr><td>Rounds led by a corporate buyer</td><td class="num">1%</td><td class="num">44%</td></tr>
         <tr><td>Robot AI models published in 2026</td><td class="num">30</td><td class="num">78</td></tr>
@@ -311,8 +320,8 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     ['parts','Parts & sensors'],['warehouse','Warehouse & logistics'],['health','Health & lab'],['space','Space']];
   var LABEL = {}; CATS.forEach(function(c){ LABEL[c[0]] = c[1]; });
   var STAGE = { 'pre-seed':'Pre-seed', 'seed':'Seed', 'series-a':'Series A' };
-  var st = { view:'map', cats:new Set(), stage:'all', year:'all', star:false, q:'', sort:'date' };
-  var CO = [];
+  var st = { view:'map', tech:'', cats:new Set(), stage:'all', year:'all', star:false, q:'', sort:'date' };
+  var CO = []; var TAGS = {};
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function usd(n){ if(!n) return '—'; if(n>=1e9) return '$'+(n/1e9).toFixed(n>=1e10?0:1).replace(/\.0$/,'')+'B'; if(n>=1e6) return '$'+(n/1e6).toFixed(n>=1e8?0:1).replace(/\.0$/,'')+'M'; return '$'+Math.round(n/1e3)+'K'; }
@@ -330,6 +339,7 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     return CO.map(function(c){
       if (st.cats.size && !st.cats.has(c.cat)) return null;
       if (st.star && !c.spot) return null;
+      if (st.tech && (c.tags||[]).indexOf(st.tech)<0) return null;
       var rs = c.rounds.filter(roundOk);
       if (!rs.length) return null;
       if (q) { var hay = (c.name+' '+c.desc+' '+rs.map(function(r){return r.lead;}).join(' ')).toLowerCase(); if (hay.indexOf(q)<0) return null; }
@@ -361,8 +371,13 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     var cnt = {}, dol = {}; all.forEach(function(x){ cnt[x.c.cat]=(cnt[x.c.cat]||0)+x.rs.length; dol[x.c.cat]=(dol[x.c.cat]||0)+x.usd; });
     document.getElementById('catChips').innerHTML = CATS.map(function(c){
       return '<button type="button" class="chip" id="chip-'+c[0]+'" data-c="'+c[0]+'" aria-pressed="'+st.cats.has(c[0])+'"><i style="background:'+col(c[0])+'"></i>'+esc(c[1])+' <span class="n num">'+(cnt[c[0]]||0)+'</span></button>';
-    }).join('') + (st.cats.size||st.stage!=='all'||st.year!=='all'||st.star||st.q ? '<button type="button" class="clear" id="clearChips">Clear filters</button>' : '');
+    }).join('') + (st.cats.size||st.tech||st.stage!=='all'||st.year!=='all'||st.star||st.q ? '<button type="button" class="clear" id="clearChips">Clear filters</button>' : '');
 
+    // technology chips
+    var tc = {}; saveC = st.cats; var saveT = st.tech; st.tech=''; filtered().forEach(function(x){ (x.c.tags||[]).forEach(function(t){ tc[t]=(tc[t]||0)+x.rs.length; }); }); st.tech=saveT;
+    document.getElementById('techChips').innerHTML = '<span class="row-label">Technology</span>' + Object.keys(TAGS).map(function(k){
+      return '<button type="button" class="chip tchip" data-t="'+k+'" aria-pressed="'+(st.tech===k)+'">'+esc(TAGS[k])+' <span class="n num">'+(tc[k]||0)+'</span></button>';
+    }).join('');
     // chart
     var max = Math.max.apply(null, CATS.map(function(c){ return dol[c[0]]||0; }).concat([1]));
     var tAll = CATS.reduce(function(a,c){ return a+(dol[c[0]]||0); },0) || 1;
@@ -398,10 +413,21 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     }).join('') : '<div class="empty">No standouts in this filter.</div>';
 
     // money vs market (static analysis, not affected by filters)
-    var MKT = [['humanoids',30.6,15.3],['brains',16.7,23.1],['data',10.8,5.25],['defense',6.6,29.8],['home',2.5,21],['space',2.2,8.5],['field',1.1,65.9],['factory',1.0,162.7],['health',1.0,31],['parts',0.8,53.6],['warehouse',0.6,59.5],['autonomy',0.1,748]];
+    var MKT = [['humanoids',30.1,15.3],['brains',16.7,23.1],['data',10.8,5.25],['defense',6.6,29.8],['home',2.5,21],['space',2.2,8.5],['field',1.1,65.9],['factory',1.0,162.7],['health',1.0,31],['parts',0.8,53.6],['warehouse',0.6,59.5],['autonomy',0.1,748]];
     document.getElementById('mktChart').innerHTML = MKT.map(function(m){
-      return '<div class="brow" style="cursor:default"><span class="blabel">'+esc(LABEL[m[0]])+'</span><span class="btrack"><span class="bfill" style="width:'+Math.max(0.6, m[1]/30.6*78)+'%;background:'+col(m[0])+'"></span><span class="bval num">$'+m[1]+' per $100 · 2030 market $'+m[2]+'B'+(m[1]>=6?' · oversubscribed':(m[1]<=1.1&&m[0]!=='autonomy'?' · underfunded':''))+'</span></span></div>';
+      return '<div class="brow" style="cursor:default"><span class="blabel">'+esc(LABEL[m[0]])+'</span><span class="btrack"><span class="bfill" style="width:'+Math.max(0.6, m[1]/30.1*78)+'%;background:'+col(m[0])+'"></span><span class="bval num">$'+m[1]+' per $100 · 2030 market $'+m[2]+'B'+(m[1]>=6?' · oversubscribed':(m[1]<=1.1&&m[0]!=='autonomy'?' · underfunded':''))+'</span></span></div>';
     }).join('') + '<p class="chart-note">Average across categories, excluding self-driving vehicles: about $3. 2030 forecasts from market research firms (MarketsandMarkets, Grand View, Mordor, Research and Markets, ResearchInChina); indicative only.</p>';
+
+    // technology themes table (whole dataset)
+    var trows = Object.keys(TAGS).map(function(k){
+      var cs = CO.filter(function(c){ return (c.tags||[]).indexOf(k)>=0; });
+      var tot = function(c){ return c.rounds.reduce(function(a,r){ return a+(r.usd||0); },0); };
+      cs.sort(function(a,b){ return tot(b)-tot(a); });
+      return {k:k, n:cs.length, usd:cs.reduce(function(a,c){ return a+tot(c); },0), top:cs.slice(0,4)};
+    }).sort(function(a,b){ return b.usd-a.usd; });
+    document.getElementById('techTable').innerHTML = trows.map(function(r){
+      return '<tr><td><button type="button" class="clear" style="padding:0;font-weight:600;color:var(--ink)" data-t="'+r.k+'" data-goto="map">'+esc(TAGS[r.k])+'</button></td><td class="num" style="text-align:right">'+r.n+'</td><td class="num" style="text-align:right">'+usd(r.usd)+'</td><td>'+r.top.map(function(c){ return '<button type="button" class="pill" data-k="'+esc(c.name)+'">'+esc(c.name)+'</button>'; }).join(' ')+'</td></tr>';
+    }).join('');
 
     ['map','rounds','standouts','opps'].forEach(function(v){
       document.getElementById('view-'+v).hidden = st.view!==v;
@@ -415,6 +441,7 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     var c = CO.filter(function(x){ return x.name===name; })[0]; if(!c) return;
     hideTip();
     var h = '<span class="tag"><i style="background:'+col(c.cat)+'"></i>'+esc(LABEL[c.cat])+'</span><h2>'+esc(c.name)+'</h2><p class="sub">'+esc(c.summary||c.desc||'')+(c.country?' · '+esc(c.country):'')+'</p>';
+    if ((c.tags||[]).length) h += '<div class="dtags">'+c.tags.map(function(t){ return '<span class="dtag">'+esc(TAGS[t]||t)+'</span>'; }).join('')+'</div>';
     if (c.edge) h += '<div class="box"><h4>KEY TECHNICAL EDGE</h4><p>'+esc(c.edge.t)+'</p>'+(c.edge.src?'<div class="rnd-meta"><a href="'+esc(c.edge.src)+'" target="_blank" rel="noopener">Source ↗</a></div>':'')+'</div>';
     if (c.spot) h += '<div class="box"><h4>FOUNDERS</h4><p>'+esc(c.spot.founders)+'</p></div><div class="box"><h4>WHY IT STANDS OUT</h4><p>'+esc(c.spot.round)+', led by '+esc(c.spot.lead)+'.</p></div>';
     h += '<div class="box"><h4>ROUNDS</h4>'+c.rounds.map(function(r){
@@ -426,10 +453,11 @@ footer p { margin: 0 0 10px; max-width: 860px; }
   }
   function closeD(){ document.getElementById('drawer').hidden = true; document.getElementById('scrim').hidden = true; }
 
-  function clearAll(){ st.cats = new Set(); st.stage='all'; st.year='all'; st.star=false; st.q=''; document.getElementById('q').value=''; render(); }
+  function clearAll(){ st.tech=''; st.cats = new Set(); st.stage='all'; st.year='all'; st.star=false; st.q=''; document.getElementById('q').value=''; render(); }
 
   document.addEventListener('click', function(e){
     var t = e.target.closest('[data-view]'); if (t){ st.view=t.dataset.view; try{ history.replaceState(null,'','#'+st.view); }catch(_){} render(); return; }
+    t = e.target.closest('[data-t]'); if (t){ st.tech = (st.tech===t.dataset.t && !t.dataset.goto) ? '' : t.dataset.t; if (t.dataset.goto){ st.view=t.dataset.goto; window.scrollTo(0,0); } render(); return; }
     t = e.target.closest('[data-c]'); if (t){ var c=t.dataset.c; if(st.cats.has(c)) st.cats.delete(c); else st.cats.add(c); render(); return; }
     t = e.target.closest('[data-k]'); if (t){ openCo(t.dataset.k); return; }
     t = e.target.closest('[data-sort]'); if (t){ st.sort=t.dataset.sort; render(); return; }
@@ -462,7 +490,7 @@ footer p { margin: 0 0 10px; max-width: 860px; }
   fromHash();
   document.getElementById('grid').innerHTML = '<div class="empty">Loading the map…</div>';
   fetch('data.json').then(function(r){ return r.json(); }).then(function(d){
-    CO = d.companies; CO.forEach(function(c){ BY[c.name] = c; }); document.getElementById('updated').textContent = 'Data as of '+d.updated+'.'; render();
+    CO = d.companies; TAGS = d.tagLabels || {}; CO.forEach(function(c){ BY[c.name] = c; }); document.getElementById('updated').textContent = 'Data as of '+d.updated+'.'; render();
   }).catch(function(){ document.getElementById('grid').innerHTML = '<div class="empty">The data file didn’t load. Reload the page to try again.</div>'; });
 })();
 </script>
