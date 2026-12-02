@@ -147,8 +147,10 @@ td.amt { text-align: right; white-space: nowrap; }
 .play-card p { margin: 0; color: var(--ink2); font-size: 14px; }
 table.plain { min-width: 640px; }
 .note-src { font-size: 12px; color: var(--ink3); margin: 16px 0 0; max-width: 900px; }
-.tip { position: fixed; z-index: 35; max-width: 280px; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.35; font-weight: 500; padding: 8px 12px; border-radius: 10px; pointer-events: none; box-shadow: var(--shadow); }
+.tip { position: fixed; z-index: 35; max-width: 320px; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.35; font-weight: 500; padding: 8px 12px; border-radius: 10px; pointer-events: none; box-shadow: var(--shadow); }
 .tip b { display: block; font-weight: 700; margin-bottom: 2px; }
+.tip-edge { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--bg) 30%, transparent); }
+.tip-edge em { display: block; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-bottom: 1px; }
 
 footer { border-top: 1px solid var(--line); padding-block: 28px 48px; color: var(--ink2); font-size: 13px; }
 footer h3 { font-size: 14px; color: var(--ink); margin: 0 0 8px; }
@@ -413,6 +415,7 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     var c = CO.filter(function(x){ return x.name===name; })[0]; if(!c) return;
     hideTip();
     var h = '<span class="tag"><i style="background:'+col(c.cat)+'"></i>'+esc(LABEL[c.cat])+'</span><h2>'+esc(c.name)+'</h2><p class="sub">'+esc(c.summary||c.desc||'')+(c.country?' · '+esc(c.country):'')+'</p>';
+    if (c.edge) h += '<div class="box"><h4>KEY TECHNICAL EDGE</h4><p>'+esc(c.edge.t)+'</p>'+(c.edge.src?'<div class="rnd-meta"><a href="'+esc(c.edge.src)+'" target="_blank" rel="noopener">Source ↗</a></div>':'')+'</div>';
     if (c.spot) h += '<div class="box"><h4>FOUNDERS</h4><p>'+esc(c.spot.founders)+'</p></div><div class="box"><h4>WHY IT STANDS OUT</h4><p>'+esc(c.spot.round)+', led by '+esc(c.spot.lead)+'.</p></div>';
     h += '<div class="box"><h4>ROUNDS</h4>'+c.rounds.map(function(r){
       return '<div style="margin:8px 0 12px"><div class="rnd"><span>'+esc(r.label||STAGE[r.stage])+' · '+esc(month(r.date))+'</span><span class="amt num">'+usd(r.usd)+'</span></div><div class="rnd-meta">'+(r.lead?'Led by '+esc(r.lead)+'. ':'')+(r.src?'<a href="'+esc(r.src)+'" target="_blank" rel="noopener">Source ↗</a>':esc(r.note||''))+'</div></div>';
@@ -438,8 +441,8 @@ footer p { margin: 0 0 10px; max-width: 860px; }
   var tip = document.getElementById('tip'), BY = {};
   function hideTip(){ tip.hidden = true; }
   function showTip(el){
-    var c = BY[el.dataset.k]; if (!c || !c.summary || el.classList.contains('spot')) return hideTip();
-    tip.innerHTML = '<b>'+esc(c.name)+'</b>'+esc(c.summary);
+    var c = BY[el.dataset.k]; if (!c || !(c.summary || c.edge) || el.classList.contains('spot')) return hideTip();
+    tip.innerHTML = '<b>'+esc(c.name)+'</b>'+esc(c.summary||'') + (c.edge ? '<span class="tip-edge"><em>Tech edge</em>'+esc(c.edge.t)+'</span>' : '');
     tip.hidden = false;
     var r = el.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
     var x = Math.max(8, Math.min(r.left + r.width/2 - w/2, window.innerWidth - w - 8));
