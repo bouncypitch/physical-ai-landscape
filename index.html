@@ -150,6 +150,9 @@ table.plain { min-width: 640px; }
 .row-label { font-size: 12px; font-weight: 600; color: var(--ink3); margin-right: 4px; }
 .tchip { padding: 4px 11px; font-size: 12px; }
 .tchip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+.fsig { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.fsig span { font-size: 12px; font-weight: 600; color: var(--ink2); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+.fwho { font-weight: 600; margin: 0 0 4px; }
 .dtags { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; }
 .dtag { font-size: 12px; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; }
 .tip { position: fixed; z-index: 35; max-width: 320px; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.35; font-weight: 500; padding: 8px 12px; border-radius: 10px; pointer-events: none; box-shadow: var(--shadow); }
@@ -213,10 +216,11 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     <div class="seg" role="group" aria-label="Year" id="yearSeg"></div>
     <button type="button" class="toggle" id="starOnly" aria-pressed="false">Strong VCs &amp; founders</button>
     <span class="spacer"></span>
-    <input type="search" id="q" placeholder="Search companies or investors" aria-label="Search companies or investors">
+    <input type="search" id="q" placeholder="Search companies, investors or founders" aria-label="Search companies, investors or founders">
   </div>
   <div class="row" id="catChips" role="group" aria-label="Category"></div>
   <div class="row" id="techChips" role="group" aria-label="Technology"></div>
+  <div class="row" id="pedChips" role="group" aria-label="Founder pedigree"></div>
 </div></div>
 
 <main><div class="wrap">
@@ -264,6 +268,26 @@ footer p { margin: 0 0 10px; max-width: 860px; }
       <div class="play-card"><h3>A physical API</h3><p>Software calls a function and something happens in the real world. Twilio for atoms.</p><div class="pills"><button type="button" class="pill" data-k="Dream Labs">Dream Labs</button><button type="button" class="pill" data-k="Enigma">Enigma</button></div></div>
     </div>
     <p class="note-src" style="margin:-12px 0 28px">The test: new work people couldn’t do economically, pooled supply, data that compounds with every job, and the company keeps the revenue (Savant, “Don’t Sell the Robot”). Key metrics: cost per job, interventions per hour, and how fast the remotely operated share falls.</p>
+
+    <div class="sec-h"><h2>Where robots pay</h2><p>Outcomes, not wages. A robot costs about $15–30 an hour all-in; it pays where an hour of work is worth $50+, or where no worker can be hired at all.</p></div>
+    <div class="tbl-wrap" style="margin-bottom:16px"><table class="plain">
+      <thead><tr><th>Already profitable</th><th>Proof</th></tr></thead>
+      <tbody>
+        <tr><td><b>Warehouse storage</b></td><td>Symbotic: $2.25B FY2025 revenue (+26%), $147M adjusted EBITDA</td></tr>
+        <tr><td><b>Robot-assisted surgery</b></td><td>Paid per procedure through instruments and service, not per robot (Intuitive Surgical)</td></tr>
+        <tr><td><b>Mine haul trucks</b></td><td>Autonomous Caterpillar and Komatsu fleets have run 24/7 for years</td></tr>
+        <tr><td><b>Factory and warehouse totes</b></td><td>Agility with GXO: 100k+ totes moved, three more paying manufacturers</td></tr>
+      </tbody>
+    </table></div>
+    <div class="plays-grid">
+      <div class="play-card"><span class="tag" style="color:#1A7D3A;font-weight:700">Starting to work</span><h3>AI data centers</h3><p>90% of operators call staffing critical, and an idle GPU rack costs more than a robot. Meta is testing cable-swap robots that could cover up to 80% of some workloads.</p><div class="pills"><button type="button" class="pill" data-k="Exclaim Robotics">Exclaim</button><button type="button" class="pill" data-k="Darwin Robotics">Darwin</button></div></div>
+      <div class="play-card"><span class="tag" style="color:#1A7D3A;font-weight:700">Starting to work</span><h3>Self-driving labs</h3><p>Every day a drug program slips costs money, and lab robots need no FDA clearance. ChemLex’s 24/7 lab serves 6 of the top 10 pharma companies.</p><div class="pills"><button type="button" class="pill" data-k="Medra">Medra</button><button type="button" class="pill" data-k="Vivodyne">Vivodyne</button></div></div>
+      <div class="play-card"><span class="tag" style="color:#1A7D3A;font-weight:700">Starting to work</span><h3>Construction &amp; solar</h3><p>88% of US contractors can’t fill craft jobs and 45% report delays. The payoff is finishing sooner, not cheaper labor.</p><div class="pills"><button type="button" class="pill" data-k="Bedrock Robotics">Bedrock</button><button type="button" class="pill" data-k="Gravis Robotics">Gravis</button><button type="button" class="pill" data-k="Gritt">Gritt</button></div></div>
+      <div class="play-card"><span class="tag" style="color:#1A7D3A;font-weight:700">Starting to work</span><h3>Truck and container unloading</h3><p>Hot, injury-prone work with heavy turnover: about 26M US import containers a year are unloaded by hand. One person can supervise 10+ robots.</p><div class="pills"><button type="button" class="pill" data-k="Contoro Robotics">Contoro</button><button type="button" class="pill" data-k="Anyware Robotics">Anyware</button></div></div>
+      <div class="play-card"><span class="tag" style="color:#1A7D3A;font-weight:700">Starting to work</span><h3>Infrastructure inspection</h3><p>Power lines, pipes, the seabed and plants are inspected today with outages, scaffolding, divers or helicopters. Robots sell the data as a subscription.</p><div class="pills"><button type="button" class="pill" data-k="Nomadic Drones">Nomadic</button><button type="button" class="pill" data-k="Puralink">Puralink</button><button type="button" class="pill" data-k="Voliro">Voliro</button></div></div>
+      <div class="play-card"><span class="tag" style="color:#1A7D3A;font-weight:700">Starting to work</span><h3>Counter-drone defense</h3><p>Interceptors that cost less than the threats they stop, with wartime-scale demand.</p><div class="pills"><button type="button" class="pill" data-k="Singularity">Singularity</button><button type="button" class="pill" data-k="TYTAN Technologies">Tytan</button><button type="button" class="pill" data-k="Alpine Eagle">Alpine Eagle</button></div></div>
+    </div>
+    <p class="note-src" style="margin:-12px 0 28px">The rule: a robot pays when it is paid by outcome (per container, per inspection, per hour of uptime) where the alternative is no worker, not a cheap worker. Robot cost per hour is our estimate (a $150k robot over two shifts for five years is about $8 an hour; upkeep and remote operators add the rest). Sources: Symbotic FY2025 results; Agility Robotics (Oct 2026); AGC/NCCER 2025; Kelly via HR Dive; WIRED; ChemLex; Contoro.</p>
 
     <div class="sec-h"><h2>What to pass on</h2><p>Not never, but not at today’s prices or as a seed bet.</p></div>
     <div class="tbl-wrap"><table class="plain">
@@ -316,6 +340,7 @@ footer p { margin: 0 0 10px; max-width: 860px; }
   <h3>How this was built</h3>
   <p>Seed, pre-seed and Series A rounds (pre-A and A extensions count as Series A), January 2025 to December 2, 2026. Sources: Binh Pham’s Robotics Design Study (1,184 traced rounds), Fireround’s verified 2026 rounds, 15 market maps and deal lists collected for this study (Learning VC, Autonomous, Physical AI Venture Network, roboticsmap.ai, Embodied Collective, MFV Partners, Crustdata, Forgis, Startup Riders, The Investor’s Almanac, Venture Begin, a16z, Savant), and our own research for defense, drones, space, vehicles and founder backgrounds.</p>
   <p>Every round links to its source. Undisclosed amounts count as deals but not dollars. Chinese rounds are often undisclosed, so China’s dollar total is a floor. A selection, not a census.</p>
+  <p>Founder profiles cover 187 of the 307 companies, written from press coverage, university pages and company announcements; each links its source. Pedigree tags (repeat founder, big tech or AI lab, professor or lab spinout, senior operator, military background) are our reading of those sources.</p>
   <p id="updated"></p>
 </div></footer>
 
@@ -331,7 +356,9 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     ['parts','Parts & sensors'],['warehouse','Warehouse & logistics'],['health','Health & lab'],['space','Space']];
   var LABEL = {}; CATS.forEach(function(c){ LABEL[c[0]] = c[1]; });
   var STAGE = { 'pre-seed':'Pre-seed', 'seed':'Seed', 'series-a':'Series A' };
-  var st = { view:'map', tech:'', cats:new Set(), stage:'all', year:'all', star:false, q:'', sort:'date' };
+  var st = { view:'map', tech:'', cats:new Set(), stage:'all', year:'all', star:false, q:'', sort:'date', ped:'' };
+  var PED = [['repeat','Repeat founder'],['bigtech','Big tech or AI lab'],['academic','Professor or lab spinout'],['operator','Senior operator'],['defense','Military background']];
+  var PEDL = {}; PED.forEach(function(p){ PEDL[p[0]] = p[1]; });
   var CO = []; var TAGS = {};
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -351,9 +378,10 @@ footer p { margin: 0 0 10px; max-width: 860px; }
       if (st.cats.size && !st.cats.has(c.cat)) return null;
       if (st.star && !c.spot) return null;
       if (st.tech && (c.tags||[]).indexOf(st.tech)<0) return null;
+      if (st.ped && !(c.fd && c.fd.sig.indexOf(st.ped)>=0)) return null;
       var rs = c.rounds.filter(roundOk);
       if (!rs.length) return null;
-      if (q) { var hay = (c.name+' '+c.desc+' '+rs.map(function(r){return r.lead;}).join(' ')).toLowerCase(); if (hay.indexOf(q)<0) return null; }
+      if (q) { var hay = (c.name+' '+c.desc+' '+(c.fd ? c.fd.who+' '+c.fd.ped+' ' : '')+(c.spot ? c.spot.founders+' ' : '')+rs.map(function(r){return r.lead;}).join(' ')).toLowerCase(); if (hay.indexOf(q)<0) return null; }
       return { c:c, rs:rs, usd: rs.reduce(function(a,r){ return a+(r.usd||0); },0) };
     }).filter(Boolean);
   }
@@ -382,12 +410,16 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     var cnt = {}, dol = {}; all.forEach(function(x){ cnt[x.c.cat]=(cnt[x.c.cat]||0)+x.rs.length; dol[x.c.cat]=(dol[x.c.cat]||0)+x.usd; });
     document.getElementById('catChips').innerHTML = CATS.map(function(c){
       return '<button type="button" class="chip" id="chip-'+c[0]+'" data-c="'+c[0]+'" aria-pressed="'+st.cats.has(c[0])+'"><i style="background:'+col(c[0])+'"></i>'+esc(c[1])+' <span class="n num">'+(cnt[c[0]]||0)+'</span></button>';
-    }).join('') + (st.cats.size||st.tech||st.stage!=='all'||st.year!=='all'||st.star||st.q ? '<button type="button" class="clear" id="clearChips">Clear filters</button>' : '');
+    }).join('') + (st.cats.size||st.tech||st.stage!=='all'||st.year!=='all'||st.star||st.q||st.ped ? '<button type="button" class="clear" id="clearChips">Clear filters</button>' : '');
 
     // technology chips
     var tc = {}; saveC = st.cats; var saveT = st.tech; st.tech=''; filtered().forEach(function(x){ (x.c.tags||[]).forEach(function(t){ tc[t]=(tc[t]||0)+x.rs.length; }); }); st.tech=saveT;
     document.getElementById('techChips').innerHTML = '<span class="row-label">Technology</span>' + Object.keys(TAGS).map(function(k){
       return '<button type="button" class="chip tchip" data-t="'+k+'" aria-pressed="'+(st.tech===k)+'">'+esc(TAGS[k])+' <span class="n num">'+(tc[k]||0)+'</span></button>';
+    }).join('');
+    var pc = {}, saveP = st.ped; st.ped=''; filtered().forEach(function(x){ ((x.c.fd&&x.c.fd.sig)||[]).forEach(function(s){ pc[s]=(pc[s]||0)+1; }); }); st.ped=saveP;
+    document.getElementById('pedChips').innerHTML = '<span class="row-label">Founders</span>' + PED.map(function(p){
+      return '<button type="button" class="chip tchip" data-p="'+p[0]+'" aria-pressed="'+(st.ped===p[0])+'">'+esc(p[1])+' <span class="n num">'+(pc[p[0]]||0)+'</span></button>';
     }).join('');
     // chart
     var max = Math.max.apply(null, CATS.map(function(c){ return dol[c[0]]||0; }).concat([1]));
@@ -454,7 +486,9 @@ footer p { margin: 0 0 10px; max-width: 860px; }
     var h = '<span class="tag"><i style="background:'+col(c.cat)+'"></i>'+esc(LABEL[c.cat])+'</span><h2>'+esc(c.name)+'</h2><p class="sub">'+esc(c.summary||c.desc||'')+(c.country?' · '+esc(c.country):'')+'</p>';
     if ((c.tags||[]).length) h += '<div class="dtags">'+c.tags.map(function(t){ return '<span class="dtag">'+esc(TAGS[t]||t)+'</span>'; }).join('')+'</div>';
     if (c.edge) h += '<div class="box"><h4>KEY TECHNICAL EDGE</h4><p>'+esc(c.edge.t)+'</p>'+(c.edge.src?'<div class="rnd-meta"><a href="'+esc(c.edge.src)+'" target="_blank" rel="noopener">Source ↗</a></div>':'')+'</div>';
-    if (c.spot) h += '<div class="box"><h4>FOUNDERS</h4><p>'+esc(c.spot.founders)+'</p></div><div class="box"><h4>WHY IT STANDS OUT</h4><p>'+esc(c.spot.round)+', led by '+esc(c.spot.lead)+'.</p></div>';
+    if (c.fd) h += '<div class="box"><h4>FOUNDERS</h4>'+(c.fd.who?'<p class="fwho">'+esc(c.fd.who)+'</p>':'')+'<p>'+esc(c.fd.ped)+'</p>'+(c.fd.sig.length?'<div class="fsig">'+c.fd.sig.map(function(s){ return '<span>'+esc(PEDL[s]||s)+'</span>'; }).join('')+'</div>':'')+(c.fd.src?'<div class="rnd-meta" style="margin-top:8px"><a href="'+esc(c.fd.src)+'" target="_blank" rel="noopener">Source ↗</a>'+(c.fd.conf==='low'?' · thin public record':'')+'</div>':'')+'</div>';
+    else if (c.spot) h += '<div class="box"><h4>FOUNDERS</h4><p>'+esc(c.spot.founders)+'</p></div>';
+    if (c.spot) h += '<div class="box"><h4>WHY IT STANDS OUT</h4><p>'+esc(c.spot.round)+', led by '+esc(c.spot.lead)+'.</p></div>';
     h += '<div class="box"><h4>ROUNDS</h4>'+c.rounds.map(function(r){
       return '<div style="margin:8px 0 12px"><div class="rnd"><span>'+esc(r.label||STAGE[r.stage])+' · '+esc(month(r.date))+'</span><span class="amt num">'+usd(r.usd)+'</span></div><div class="rnd-meta">'+(r.lead?'Led by '+esc(r.lead)+'. ':'')+(r.src?'<a href="'+esc(r.src)+'" target="_blank" rel="noopener">Source ↗</a>':esc(r.note||''))+'</div></div>';
     }).join('')+'</div>';
@@ -464,11 +498,12 @@ footer p { margin: 0 0 10px; max-width: 860px; }
   }
   function closeD(){ document.getElementById('drawer').hidden = true; document.getElementById('scrim').hidden = true; }
 
-  function clearAll(){ st.tech=''; st.cats = new Set(); st.stage='all'; st.year='all'; st.star=false; st.q=''; document.getElementById('q').value=''; render(); }
+  function clearAll(){ st.ped=''; st.tech=''; st.cats = new Set(); st.stage='all'; st.year='all'; st.star=false; st.q=''; document.getElementById('q').value=''; render(); }
 
   document.addEventListener('click', function(e){
     var t = e.target.closest('[data-view]'); if (t){ st.view=t.dataset.view; try{ history.replaceState(null,'','#'+st.view); }catch(_){} render(); return; }
     t = e.target.closest('[data-t]'); if (t){ st.tech = (st.tech===t.dataset.t && !t.dataset.goto) ? '' : t.dataset.t; if (t.dataset.goto){ st.view=t.dataset.goto; window.scrollTo(0,0); } render(); return; }
+    t = e.target.closest('[data-p]'); if (t){ st.ped = st.ped===t.dataset.p ? '' : t.dataset.p; render(); return; }
     t = e.target.closest('[data-c]'); if (t){ var c=t.dataset.c; if(st.cats.has(c)) st.cats.delete(c); else st.cats.add(c); render(); return; }
     t = e.target.closest('[data-k]'); if (t){ openCo(t.dataset.k); return; }
     t = e.target.closest('[data-sort]'); if (t){ st.sort=t.dataset.sort; render(); return; }
